@@ -61,17 +61,17 @@ h1{font-family:'Chewy','Comic Sans MS',cursive;font-weight:400;font-size:clamp(2
 @keyframes spin{to{transform:rotate(360deg)}}
 body[data-theme="scorpio"]{--pink:#c4124f;--plum:#c9a8ff;--teal:#f0b94a;--text:#f6e3ff;--card:#1d0833;
  background:radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px) 0 0/53px 53px,radial-gradient(circle at 75% 65%,#f0b94acc 0 1px,transparent 2px) 0 0/71px 71px,radial-gradient(ellipse at 50% 0%,#4a0f5c,transparent 70%),linear-gradient(170deg,#12031f,#2a0638 55%,#4a0820)}
-body[data-theme="scorpio"] .astro,body[data-theme="scorpio"] #season,body[data-theme="winter"] #season,body[data-theme="bonhomme"] #season,body[data-theme="run"] #season,body[data-theme="phoebe"] #season{display:block}
+body[data-theme="scorpio"] .astro,body[data-theme="scorpio"] #season,body[data-theme="winter"] #season,body[data-theme="bonhomme"] #season,body[data-theme="run"] #season,body[data-theme="phoebe"] #season,body[data-theme="break"] #season{display:block}
 body[data-theme="scorpio"] #tube,body[data-theme="scorpio"] .flyer svg{filter:drop-shadow(0 0 7px #c9a8ff)}
 /* ---- Winter wonderland theme (set cell E1 to "winter") ---- */
 .snow{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-body[data-theme="winter"] .snow,body[data-theme="bonhomme"] .snow{display:block}
+body[data-theme="winter"] .snow,body[data-theme="bonhomme"] .snow,body[data-theme="break"] .snow{display:block}
 .hills{position:absolute;left:0;bottom:0;width:100%;height:24vh}
 .flake{position:absolute;top:-6vh;color:#fff;text-shadow:0 0 4px #4aa0e0;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(360deg)}}
 body[data-theme="winter"]{--pink:#4aa8ff;--plum:#12407a;--teal:#8fe3ff;--text:#0e3a6b;--card:#fff;
  background:linear-gradient(180deg,#6fb8ee,#b4defa 60%,#e8f6ff)}
-body[data-theme="winter"] #season,body[data-theme="bonhomme"] #season,body[data-theme="run"] #season{color:#fff;-webkit-text-stroke:1.5px var(--plum);paint-order:stroke fill;text-shadow:3px 3px 0 var(--pink)}
+body[data-theme="winter"] #season,body[data-theme="bonhomme"] #season,body[data-theme="run"] #season,body[data-theme="break"] #season{color:#fff;-webkit-text-stroke:1.5px var(--plum);paint-order:stroke fill;text-shadow:3px 3px 0 var(--pink)}
 body[data-theme="winter"] #goo stop:nth-child(1){stop-color:#2f86ff}
 body[data-theme="winter"] #goo stop:nth-child(2){stop-color:#8fdcff}
 body[data-theme="winter"] #goo stop:nth-child(3){stop-color:#e6fbff}
@@ -138,6 +138,33 @@ body[data-theme="phoebe"] #goo stop:nth-child(1){stop-color:#6c7bff}
 body[data-theme="phoebe"] #goo stop:nth-child(2){stop-color:#aab8ff}
 body[data-theme="phoebe"] #goo stop:nth-child(3){stop-color:#e6ecff}
 body[data-theme="phoebe"] #tube,body[data-theme="phoebe"] .flyer svg{filter:drop-shadow(0 0 7px #9aa4ff)}
+/* ---- Break theme: closed for the holidays (set cell E1 to "break") ---- */
+.tape,.worm,.ice{display:none}
+.tape{position:fixed;left:-8vw;width:116vw;height:46px;z-index:50;pointer-events:none;box-shadow:0 4px 10px #0005;overflow:hidden;white-space:nowrap}
+.tape.t1{top:17vh;transform:rotate(-6deg);background:#ffd400;border-top:5px solid #111;border-bottom:5px solid #111;font:600 20px/36px 'Fredoka','Trebuchet MS',sans-serif;letter-spacing:.12em;color:#111}
+.tape.t2{top:84vh;transform:rotate(4deg);background:repeating-linear-gradient(135deg,#ffd400 0 24px,#111 24px 48px)}
+.worm{position:fixed;left:2vw;bottom:0;width:min(72vw,340px);z-index:60;pointer-events:none}
+.worm svg{display:block;width:100%;overflow:visible}
+.wormbody{transform-origin:90px 200px;animation:wig 3s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(3deg)}}
+.sweat{animation:sweat 1.6s ease-in infinite}
+@keyframes sweat{from{transform:translateY(0);opacity:1}to{transform:translateY(18px);opacity:0}}
+.blush{animation:blush 2s ease-in-out infinite alternate}
+@keyframes blush{from{opacity:.45}to{opacity:1}}
+.pupil{animation:glance 3.5s ease-in-out infinite}
+@keyframes glance{0%,40%{transform:translateX(-2.5px)}60%,100%{transform:translateX(2.5px)}}
+body[data-theme="break"] .tape,body[data-theme="break"] .worm{display:block}
+body[data-theme="break"] .ice{display:inline}
+body[data-theme="break"]{--pink:#4aa8ff;--plum:#12407a;--teal:#8fe3ff;--text:#0e3a6b;--card:#fff;padding-bottom:210px;
+ background:linear-gradient(180deg,#6fb8ee,#b4defa 60%,#e8f6ff)}
+body[data-theme="break"] #goo stop:nth-child(1){stop-color:#a8e4ff}
+body[data-theme="break"] #goo stop:nth-child(2){stop-color:#d6f4ff}
+body[data-theme="break"] #goo stop:nth-child(3){stop-color:#ffffff}
+body[data-theme="break"] .wave{animation:none}
+body[data-theme="break"] .bub{display:none}
+body[data-theme="break"] #tube{filter:drop-shadow(0 0 6px #fff)}
+body[data-theme="break"] .flyer{animation:none;left:calc(50% - 150px);filter:saturate(.35) brightness(1.15) drop-shadow(0 0 6px #fff)}
+body[data-theme="break"] .flyer svg,body[data-theme="break"] .leg,body[data-theme="break"] #hair,body[data-theme="break"] .star{animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flyer{left:calc(50% - 150px)}.runners{left:calc(50% - 190px)}}
 @media (max-width:560px){</style>
 </head>
@@ -187,6 +214,27 @@ body[data-theme="phoebe"] #tube,body[data-theme="phoebe"] .flyer svg{filter:drop
 </div>
 <div class="track" aria-hidden="true"></div>
 <div class="ghosts" id="ghosts" aria-hidden="true"></div>
+<div class="tape t1" aria-hidden="true"><span>CLOSED FOR THE HOLIDAYS ✱ BACK IN THE NEW YEAR ✱ CLOSED FOR THE HOLIDAYS ✱ BACK IN THE NEW YEAR ✱ CLOSED FOR THE HOLIDAYS ✱ BACK IN THE NEW YEAR ✱</span></div>
+<div class="tape t2" aria-hidden="true"></div>
+<div class="worm" aria-hidden="true">
+<svg viewBox="0 0 340 200">
+ <g class="wormbody">
+  <path d="M90 210V160C90 128 142 134 142 102C142 74 100 78 100 60" fill="none" stroke="#5a2a3a" stroke-width="36" stroke-linecap="round"/>
+  <path d="M90 210V160C90 128 142 134 142 102C142 74 100 78 100 60" fill="none" stroke="#ff9fb2" stroke-width="30" stroke-linecap="round"/>
+  <path d="M90 210V160C90 128 142 134 142 102C142 74 100 78 100 60" fill="none" stroke="#f0728f" stroke-width="30" stroke-dasharray="2 16"/>
+  <circle cx="90" cy="52" r="8" fill="#fff" stroke="#5a2a3a" stroke-width="2"/><circle cx="112" cy="52" r="8" fill="#fff" stroke="#5a2a3a" stroke-width="2"/>
+  <circle class="pupil" cx="90" cy="55" r="3.2" fill="#222"/><circle class="pupil" cx="112" cy="55" r="3.2" fill="#222"/>
+  <path d="M82 40l12 4M118 40l-12 4" stroke="#5a2a3a" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse class="blush" cx="82" cy="67" rx="6" ry="4" fill="#ff5d86"/><ellipse class="blush" cx="118" cy="67" rx="6" ry="4" fill="#ff5d86"/>
+  <path d="M92 73q4-4 8 0t8 0" stroke="#5a2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path class="sweat" d="M128 36q-6 9 0 12q6-3 0-12z" fill="#6ec8ff"/>
+ </g>
+ <rect x="160" y="8" width="172" height="62" rx="18" fill="#fff" stroke="#5a2a3a" stroke-width="3"/>
+ <path d="M164 38L124 62L166 64" fill="#fff" stroke="#5a2a3a" stroke-width="3" stroke-linejoin="round"/><path d="M162 40V62" stroke="#fff" stroke-width="5"/>
+ <text x="248" y="38" text-anchor="middle" font-family="Chewy,'Comic Sans MS',cursive" font-size="21" fill="#0b2a5b">that’s all folks</text>
+ <text x="248" y="58" text-anchor="middle" font-family="Fredoka,'Trebuchet MS',sans-serif" font-size="13" fill="#6a7a99">(sorry…)</text>
+</svg>
+</div>
 <div id="season"></div>
 <h1>Accountabilibuddy Tracker</h1>
 <p class="sub" id="sub">Six weeks. Two buddies. One pencil.</p>
@@ -245,6 +293,11 @@ body[data-theme="phoebe"] #tube,body[data-theme="phoebe"] .flyer svg{filter:drop
   <g id="liquid">
    <rect x="20" y="48" width="160" height="420" fill="url(#goo)"/>
    <path class="wave" fill="url(#goo)" d="M0 48q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V70H0Z"/>
+   <g class="ice" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 62L84 92L70 124L104 150L92 190L120 226"/><path d="M140 60L120 96L146 130L128 172"/><path d="M84 92L116 104L120 138"/>
+    <path d="M40 150L76 164L98 204L150 226"/><path d="M170 176L132 200L122 250"/><path d="M62 236L96 262L130 306"/><path d="M110 290L150 320L140 370"/>
+   </g>
+   <g class="ice" fill="#fff" opacity=".4"><polygon points="50,72 80,80 70,116 46,106"/><polygon points="122,150 152,158 142,196 114,184"/><polygon points="60,210 100,220 90,262 54,250"/><polygon points="132,262 164,272 150,310 124,300"/></g>
    <circle class="bub" cx="88" cy="400" r="5" fill="#fff"/><circle class="bub" cx="108" cy="415" r="7" fill="#fff"/>
    <circle class="bub" cx="114" cy="395" r="4" fill="#fff"/><circle class="bub" cx="98" cy="420" r="3" fill="#fff"/>
   </g>
@@ -266,7 +319,7 @@ body[data-theme="phoebe"] #tube,body[data-theme="phoebe"] .flyer svg{filter:drop
 
 <script>
 // All values are read live from your Google Sheet:
-//   B1 = words written so far, B2 = goal, E1 = theme (blank = default, "scorpio", "winter", "bonhomme", "run", or "phoebe"), E2 = Spotify link.
+//   B1 = words written so far, B2 = goal, E1 = theme (blank = default, "scorpio", "winter", "bonhomme", "run", "phoebe", or "break"), E2 = Spotify link.
 // The sheet must be shared as "Anyone with the link: Viewer".
 const SHEET_ID = '14IWNhqqPW7c8nupQPdm8rVA0yJUYF1HegXEC_tb4-p4';
 const FALLBACK_WORDS = 7000;      // used if the sheet can't be reached
@@ -286,8 +339,8 @@ try {
 } catch (e) {}
 
 // themes: remembered between visits so the page doesn't flash the default first
-const THEMES = {scorpio: '♏\uFE0E Scorpio Season ♏\uFE0E', winter: '❄\uFE0E Winter Wonderland ❄\uFE0E', bonhomme: '☃\uFE0E Bonhomme a faim ☃\uFE0E', run: '★ Run Club ★', phoebe: '☾ For Phoebe Bridgers ☽'};
-const THEME_SUB = {bonhomme: 'Bonhomme is hungry… for Anglo blood. Feed him words instead.', run: 'Three runners. One is crying. All are committed.', phoebe: 'Everything is haunted. Keep writing.'};
+const THEMES = {scorpio: '♏\uFE0E Scorpio Season ♏\uFE0E', winter: '❄\uFE0E Winter Wonderland ❄\uFE0E', bonhomme: '☃\uFE0E Bonhomme a faim ☃\uFE0E', run: '★ Run Club ★', phoebe: '☾ For Phoebe Bridgers ☽', break: '❄\uFE0E Closed for the holidays ❄\uFE0E'};
+const THEME_SUB = {bonhomme: 'Bonhomme is hungry… for Anglo blood. Feed him words instead.', run: 'Three runners. One is crying. All are committed.', phoebe: 'Everything is haunted. Keep writing.', break: 'We’re on break. See you in the new year.'};
 function setTheme(t){
   document.body.dataset.theme = t;
   document.getElementById('season').textContent = THEMES[t] || '';
@@ -399,7 +452,8 @@ const msgs = [[0,'Go fill er up buddy!'],[.1,'What a start!'],[.3,'Hot stuff! Ke
 const msgsB = [[0,'Bonhomme is hungry. Feed him.'],[.1,'Nom. Keep going.'],[.3,'He’s licking his lips.'],[.5,'Halfway fed. He wants more.'],[.75,'Bonhomme is drooling. Almost there.'],[1,'{goal} words. Bonhomme is full. For now.']];
 const msgsR = [[0,'Laces tied. Water bottle filled. Go.'],[.1,'Warm-up complete.'],[.3,'Finding our pace.'],[.5,'Halfway. The crying one is keeping up (barely).'],[.75,'Final stretch. Think of the post-run snacks.'],[1,'{goal} words. Finish line. Medals for everyone.']];
 const msgsP = [[0,'It’s quiet. Too quiet. Start writing.'],[.1,'The ghosts are tuning up.'],[.3,'Sad, but productive.'],[.5,'Halfway. The ghosts are harmonizing.'],[.75,'Almost there. Someone cue the bridge.'],[1,'{goal} words. Encore.']];
-const MSGS_BY_THEME = {bonhomme: msgsB, run: msgsR, phoebe: msgsP};
+const msgsK = [[0,'Frozen solid. See you in January.'],[.1,'Chilling. Literally.'],[.3,'The words are on ice.'],[.5,'Halfway, then the holidays hit.'],[.75,'Almost there. Out of office.'],[1,'{goal} words. Done, then fully frozen.']];
+const MSGS_BY_THEME = {bonhomme: msgsB, run: msgsR, phoebe: msgsP, break: msgsK};
 const num = document.getElementById('num');
 
 function render(words, goal){
